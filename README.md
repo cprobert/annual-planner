@@ -16,10 +16,6 @@ but always up to date because it reads the calendar you already use.
 
 [Try it](#try-it-with-sample-events) · [Connect your calendar](#connect-your-google-calendar) · [Put it online](#put-it-online) · [Troubleshooting](#troubleshooting) · [Make it yours](#make-it-yours)
 
-<img alt="The planner showing all twelve months of 2027 side by side, with holidays drawn as coloured bars, birthdays and meetings written on their days, and small hand-drawn doodles" src="docs/planner.png">
-
-<sub>Shown with the made-up events that come with the project.</sub>
-
 </div>
 
 ---
@@ -41,10 +37,6 @@ have.
 - **Doodles for the good bits.** Birthdays get a cake, camping gets a tent, and Christmas gets a tree.
 - **One click to the event.** Click anything to open it in Google Calendar.
 - **Big screen or phone.** The year fills a desktop window; on a phone, swipe through the months.
-
-<div align="center">
-<img alt="A close-up of October to December, showing overlapping holiday bars, a birthday cake doodle and circled bank holidays" src="docs/close-up.png" width="640">
-</div>
 
 ## Private by design
 
