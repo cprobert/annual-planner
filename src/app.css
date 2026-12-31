@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light;
+  --paper: #fafaf5;
+  --ink: #33352f;
+  --ink-soft: #63665d;
+  --line: #d9dace;
+
+  --crimson: #a8123a;
+  --teal: #14656c;
+  --green: #3f6600;
+  --violet: #6a3d9c;
+  --amber: #7a5200;
+  --plum: #8a2f78;
+  --rust: #9c3a1c;
+
+  --month-1: #6a8fc4;
+  --month-2: #b9799b;
+  --month-3: #78ab80;
+  --month-4: #c0ad58;
+  --month-5: #9677c4;
+  --month-6: #66b0c0;
+  --month-7: #d9636b;
+  --month-8: #58b09e;
+  --month-9: #9cb95c;
+  --month-10: #d99a55;
+  --month-11: #cc6594;
+  --month-12: #cf7552;
+
+  --toolbar: 40px;
+  --season: 22px;
+  --month-head: 30px;
+  /* All 31 days fill the window's height, but never get too small to read. */
+  --row: max(23px, calc((100dvh - var(--toolbar) - var(--season) - var(--month-head) - 14px) / 31));
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Fraunces Variable', Georgia, serif; }
+
+.c-crimson { color: var(--crimson); }
+.c-teal { color: var(--teal); }
+.c-green { color: var(--green); }
+.c-violet { color: var(--violet); }
+.c-amber { color: var(--amber); }
+.c-plum { color: var(--plum); }
+.c-rust { color: var(--rust); }
+
+header button, dialog button, .welcome button {
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.25rem 0.7rem;
+  cursor: pointer;
+}
+:is(header, dialog, .welcome) button:hover:enabled { border-color: var(--ink-soft); }
+:is(header, dialog, .welcome) button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+:is(header, .welcome) button:disabled { opacity: 0.5; cursor: default; }
