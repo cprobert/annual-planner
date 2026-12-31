@@ -1,29 +1,215 @@
-# Annual planner
+<div align="center">
 
-A read-only, whole-year view of the family Google Calendar. It runs entirely in the browser: Svelte, TypeScript and Vite, with no server.
+<img alt="" src="docs/logo.svg" width="96">
 
-    npm install
-    npm run dev      # http://localhost:5187
-    npm test
-    npm run check
-    npm run build    # static files in dist/
+# Annual Planner
 
-Without a Google client ID it shows made-up events.
+**The missing annual planner for Google Calendar.**
 
-## Connecting Google
+Your whole year on one page, like the planner on the kitchen wall,
+but always up to date because it reads the calendar you already use.
 
-Do this signed in to Google with an account in your Google Workspace.
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-3f6600?style=flat)](LICENSE)
+[![Svelte 5](https://img.shields.io/badge/Svelte-5-a8123a?style=flat&logo=svelte&logoColor=white)](https://svelte.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-14656c?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![No server](https://img.shields.io/badge/server-none-6a3d9c?style=flat)](#private-by-design)
 
-1. At https://console.cloud.google.com, create a project. Its organisation must be your Workspace.
-2. In APIs & Services > Library, enable **Google Calendar API**.
-3. In Google Auth Platform, press Get started. Name the app, give a support email, and choose the **Internal** audience.
-4. In Google Auth Platform > Clients, create a client of type **Web application**. Under Authorised JavaScript origins add `http://localhost:5187` (and later the live site's address). Leave redirect URIs empty.
-5. Copy `.env.example` to `.env.local` and fill in the client ID and calendar ID. The client secret isn't used.
+[Try it](#try-it-with-sample-events) · [Connect your calendar](#connect-your-google-calendar) · [Put it online](#put-it-online) · [Troubleshooting](#troubleshooting) · [Make it yours](#make-it-yours)
 
-Each person needs their own Google account in that Workspace, with the calendar shared with it.
+<img alt="The planner showing all twelve months of 2027 side by side, with holidays drawn as coloured bars, birthdays and meetings written on their days, and small hand-drawn doodles" src="docs/planner.png">
 
-## Notes
+<sub>Shown with the made-up events that come with the project.</sub>
 
-- `src/lib/doodles.ts` lists the words that give an event a doodle.
-- Access is limited by Google: only Workspace accounts can sign in, and only those the calendar is shared with see events. The IDs in the built page don't grant access.
-- TypeScript is held at version 6 because svelte-check's support for 7 is experimental.
+</div>
+
+---
+
+## What is it?
+
+Google Calendar is good at today, this week and this month. Its year view shows you the dates, but
+not what's happening on them. So the questions a family asks most, such as "when are we away?", "is
+that weekend free?" and "how long until half term?", mean clicking through month after month.
+
+Annual Planner answers them at a glance. It puts twelve months side by side with your real events
+written in. You carry on adding and changing events in Google Calendar; this is the view it doesn't
+have.
+
+## See the year
+
+- **Holidays look like holidays.** Anything lasting three days or more becomes a bar that runs down the month and on into the next.
+- **Days say what's on.** Shorter events are written on the day. When there's more than one, a **+1** opens the full list.
+- **Doodles for the good bits.** Birthdays get a cake, camping gets a tent, and Christmas gets a tree.
+- **One click to the event.** Click anything to open it in Google Calendar.
+- **Big screen or phone.** The year fills a desktop window; on a phone, swipe through the months.
+
+<div align="center">
+<img alt="A close-up of October to December, showing overlapping holiday bars, a birthday cake doodle and circled bank holidays" src="docs/close-up.png" width="640">
+</div>
+
+## Private by design
+
+- **There's no server.** The page runs in your browser and talks directly to Google. Your events are never sent to, or stored by, whoever hosts it.
+- **It can't change anything.** It only asks Google for permission to view events.
+- **Google decides who gets in.** People sign in with Google, and only see events if the calendar is shared with them.
+
+---
+
+## Try it with sample events
+
+You need [Node.js](https://nodejs.org) 22.12 or later. No Google setup is needed for this part.
+
+```sh
+git clone https://github.com/cprobert/annual-planner.git
+cd annual-planner
+npm install
+npm run dev
+```
+
+Open <http://localhost:5187>. You'll see the planner filled with sample events.
+
+## Connect your Google Calendar
+
+This is the fiddly part, but you only do it once. You're telling Google that
+your copy of the planner exists and is allowed to ask people to sign in. The planner doesn't need
+billing to be set up.
+
+You'll finish with two values:
+
+- a **client ID**, which identifies your copy of the planner to Google
+- a **calendar ID**, which says which calendar to show
+
+### 1. Decide who will use it
+
+Google calls this the **audience**, and asks for it in step 4. Choose now, because it affects which
+account you should use for everything below.
+
+| Who will use it | Choose | What to know |
+| --- | --- | --- |
+| People with accounts in your Google Workspace, such as `you@your-domain.com` | **Internal** | The smoothest option. Do the setup signed in with a Workspace account. |
+| Only you | **Personal** | Only the account that creates the project can sign in. You can't change this choice later. |
+| Family or friends with ordinary Gmail accounts | **External** | You list each person as a test user, up to 100. Google asks them to approve access again every seven days. |
+
+### 2. Create a Google Cloud project
+
+1. Go to [console.cloud.google.com](https://console.cloud.google.com), signed in with the account you chose above.
+2. Open the project picker at the top of the page and create a new project. Any name will do, such as `Annual planner`.
+3. For **Internal**, check that the project's organisation is your Workspace domain, not "No organisation".
+4. Make sure the new project is selected in the picker before you carry on.
+
+### 3. Switch on the Calendar API
+
+1. Go to **APIs & Services > Library**.
+2. Search for **Google Calendar API**, open it and press **Enable**.
+
+### 4. Describe your app
+
+1. Go to **Google Auth platform** and press **Get started**.
+2. Enter an app name and a support email. People see these when they sign in.
+3. Choose the **audience** you picked in step 1.
+4. Add a contact email, agree to the policy and press **Create**.
+5. **External only:** go to **Audience > Test users > Add users**, and add everyone's email address, including your own.
+
+### 5. Create the client ID
+
+1. Go to **Google Auth platform > Clients** and press **Create client**.
+2. For the application type, choose **Web application**.
+3. Under **Authorised JavaScript origins**, press **Add URI** and enter exactly this, with no slash at the end:
+
+   ```
+   http://localhost:5187
+   ```
+
+4. Leave **Authorised redirect URIs** empty, and press **Create**.
+5. Copy the **client ID**. It ends in `.apps.googleusercontent.com`.
+
+> [!NOTE]
+> If Google also shows you a **client secret**, ignore it. The planner doesn't use one, and it should never go in this project.
+
+### 6. Find the calendar ID
+
+1. Open [Google Calendar](https://calendar.google.com) on a computer.
+2. Under **My calendars**, point at the calendar, press the three dots, and choose **Settings and sharing**.
+3. Scroll to **Integrate calendar** and copy the **Calendar ID**. A calendar you created has an ID ending in `@group.calendar.google.com`; your main one is usually just your email address.
+
+While you're there, check who can see it. Under **Shared with**, everyone who'll use the planner needs
+at least **See event details**.
+
+> [!IMPORTANT]
+> You **don't** need to tick "Make available to public". Leave your calendar private.
+
+### 7. Give both values to the planner
+
+Copy `.env.example` to a new file called `.env.local`, and fill it in:
+
+```sh
+VITE_GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+VITE_GOOGLE_CALENDAR_ID=your-calendar-id@group.calendar.google.com
+```
+
+Git ignores `.env.local`, so your values won't be committed. Run `npm run dev` again, open
+<http://localhost:5187> and press **Sign in with Google**. That's your year.
+
+---
+
+## Put it online
+
+The planner builds to plain files, so any static host will do. Netlify is set up already:
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/cprobert/annual-planner)
+
+1. Press the button, or import your own fork in Netlify.
+2. Add `VITE_GOOGLE_CLIENT_ID` and `VITE_GOOGLE_CALENDAR_ID` as environment variables. Don't mark them as **Contains secret values**: they end up in the page, so Netlify would stop the build.
+3. Check that the project is public, so people can reach the sign-in page.
+4. Back in **Google Auth platform > Clients**, open your client and add the site's address as another **Authorised JavaScript origin**, such as `https://your-site.netlify.app`. Google can take from five minutes to a few hours to accept it.
+
+For another host, run `npm run build` with both values set, and publish the `dist` folder over HTTPS.
+
+**Is it safe for those values to be visible?** Yes. Anyone can find them in the finished page, but
+neither one gives access to anything. People still have to sign in with an account that can see your
+calendar.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| **Error 400: origin_mismatch** | The address in your browser isn't on the client's list. Add it under **Authorised JavaScript origins**: `http` or `https` must match, with no slash at the end. If you've just added it, give it time. |
+| **org_internal** | That account is outside your Workspace. Sign in with a Workspace account, or use the External audience. |
+| **Access blocked**, with an External app | Add that person under **Audience > Test users**. |
+| **"This Google account can't see the family calendar"** | Share the calendar with that account, and check the calendar ID. |
+| **"The Google Calendar API isn't switched on"** | Do step 3, checking that the right project is selected, then wait a few minutes. |
+| **The sign-in window doesn't open** | Allow pop-ups for the site. |
+| **The live site shows sample events** | A value is missing. Add both to your host, then build the site again. |
+| **It asks you to reconnect** | Google's access only lasts a short time. Press **Refresh**. |
+| **An event opens as "not found" in Google Calendar** | Your browser opened it with a different Google account. Switch accounts in that tab. |
+
+## Make it yours
+
+| To change | Edit |
+| --- | --- |
+| Which words give an event a doodle | `src/lib/doodles.ts` |
+| The doodles themselves | `src/components/Doodle.svelte` |
+| Colours | `src/app.css` |
+| Time zone, which is UK time | `TIME_ZONE` in `src/lib/google.ts` |
+| Season names, which suit the northern hemisphere | `SEASONS` in `src/App.svelte` |
+| How long an event must be to become a bar | `MIN_BAR_DAYS` in `src/lib/layout.ts` |
+
+An event you've coloured in Google Calendar gets the planner's closest match. Otherwise its colour
+comes from its title, so repeating events always match.
+
+## Working on the code
+
+```sh
+npm run dev      # run it locally
+npm test         # date, layout and Google Calendar tests
+npm run check    # type checking
+npm run build    # static files in dist/
+```
+
+It's [Svelte](https://svelte.dev), TypeScript and [Vite](https://vite.dev).
+`src/lib` holds the logic: `google.ts` fetches events, `auth.ts` handles sign-in, and `layout.ts`
+decides where everything goes. TypeScript stays on version 6 for now, because `svelte-check` support
+for version 7 is still experimental.
+
+## Licence
+
+[MIT](LICENSE). Not affiliated with or endorsed by Google.
