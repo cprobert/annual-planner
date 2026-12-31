@@ -30,6 +30,8 @@
   const calendarId = import.meta.env.VITE_GOOGLE_CALENDAR_ID as string | undefined;
   /** Without a client ID and calendar, the planner shows made-up events. */
   const live = Boolean(clientId && calendarId);
+  /** Google's share link, which holds the calendar ID in base64 without padding. */
+  const calendarUrl = `https://calendar.google.com/calendar/u/0?cid=${btoa(calendarId ?? '').replace(/=+$/, '')}`;
 
   const today = todayIso();
   let year = $state(live ? Number(today.slice(0, 4)) : SAMPLE_YEAR);
@@ -117,7 +119,7 @@
       <h1 aria-live="polite">{year}</h1>
       <button aria-label="Next year" onclick={() => changeYear(1)}>›</button>
     </div>
-    {#if calendarName}<span class="name">{calendarName}</span>{/if}
+    {#if calendarName}<a class="name" href={calendarUrl} target="_blank" rel="noopener" title="Open in Google Calendar to add events">{calendarName}</a>{/if}
     <span class="status" role="status">{live ? message || (loading ? 'Loading…' : '') : 'Sample events'}</span>
     <label><input type="checkbox" bind:checked={showTimed} /> Show timed events</label>
     {#if live}
@@ -144,7 +146,9 @@
   header { min-height: var(--toolbar); padding: 0 14px; display: flex; align-items: center; gap: 1rem; font-size: 0.85rem; }
   .year { display: flex; align-items: center; gap: 0.5rem; }
   h1 { margin: 0; font-size: 1.4rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
-  .name { font-size: 1rem; font-weight: 550; overflow-wrap: anywhere; }
+  .name { font-size: 1rem; font-weight: 550; overflow-wrap: anywhere; color: inherit; text-decoration-color: var(--ink-soft); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .name:hover { text-decoration-color: currentColor; }
+  .name:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .status { flex: 1; color: var(--ink-soft); font-style: italic; }
   label { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; }
   input { accent-color: var(--green); }
