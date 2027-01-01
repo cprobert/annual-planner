@@ -131,7 +131,7 @@
   <main class="scroller">
     <div class="planner">
       {#each SEASONS as season, i (i)}
-        <div class="season" style:grid-column="span {season.months}">{season.name}</div>
+        <div class="season" style:grid-column="span {season.months}" style:color="var(--{season.name.toLowerCase()})">{season.name}</div>
       {/each}
       {#each months as layout (layout.month)}
         <Month {year} {layout} {today} onselect={(chosen) => (selected = chosen)} />
@@ -160,8 +160,8 @@
 
   .scroller { overflow-x: auto; padding: 0 14px 8px; }
   .planner { display: grid; grid-template-columns: repeat(12, minmax(132px, 1fr)); column-gap: 8px; }
-  .season { height: var(--season); display: flex; align-items: center; gap: 0.8rem; padding-left: 5px; font-size: 0.7rem; color: var(--ink-soft); }
-  .season::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
+  .season { height: var(--season); display: flex; align-items: center; gap: 0.8rem; padding-left: 5px; font-size: 0.7rem; font-weight: 600; }
+  .season::after { content: ''; flex: 1; border-top: 1px solid; opacity: 0.5; }
   @media (max-width: 700px) {
     header { flex-wrap: wrap; gap: 0.5rem 0.7rem; padding-block: 8px; font-size: 0.78rem; }
     .planner { grid-template-columns: repeat(12, 170px); }

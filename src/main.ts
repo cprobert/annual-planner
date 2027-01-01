@@ -1,4 +1,4 @@
-import '@fontsource-variable/fraunces';
+import '@fontsource-variable/figtree';
 import { mount } from 'svelte';
 import App from './App.svelte';
 import './app.css';

@@ -56,6 +56,20 @@ describe('days and doodles', () => {
     expect(doodleFor('Campus visit')).toBeUndefined();
     expect(doodleFor('Christmas bank holiday')).toBeUndefined();
   });
+  it('tells triathlons, runs and walks apart', () => {
+    expect(doodleFor('Sprint triathlon')).toBe('cyclist');
+    expect(doodleFor('Half marathon')).toBe('runner');
+    expect(doodleFor('Walking week')).toBe('hiker');
+  });
+  it('matches plurals and curly apostrophes', () => {
+    expect(doodleFor('Board meetings')).toBe('briefcase');
+    expect(doodleFor('New Year’s Eve')).toBe('firework');
+  });
+  it('falls back to the details only when the title has no match', () => {
+    expect(doodleFor('The Made-Up Band', 'Gig at the town hall')).toBe('music');
+    expect(doodleFor('Birthday', 'Comedy club')).toBe('cake');
+    expect(doodleFor('Catch-up', 'Lunch provided')).toBeUndefined();
+  });
   it('never puts a doodle on top of an event, and drops it when there is no room', () => {
     const party = event('p', '2027-05-10', undefined, 'Birthday');
     expect(layoutYear(2027, [party])[4]!.doodles[0]!.day).toBe(11);

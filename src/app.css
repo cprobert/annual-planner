@@ -13,18 +13,30 @@
   --plum: #8a2f78;
   --rust: #9c3a1c;
 
-  --month-1: #6a8fc4;
-  --month-2: #b9799b;
-  --month-3: #78ab80;
-  --month-4: #c0ad58;
-  --month-5: #9677c4;
-  --month-6: #66b0c0;
-  --month-7: #d9636b;
-  --month-8: #58b09e;
-  --month-9: #9cb95c;
-  --month-10: #d99a55;
-  --month-11: #cc6594;
-  --month-12: #cf7552;
+  /* The year as one journey: cold blues, sea green to lush green, summer heat, then embers and brown into a slate December. */
+  --month-12: #566c98;
+  --month-1: #2f84d8;
+  --month-2: #45b4de;
+  --month-3: #2bb39c;
+  --month-4: #4cb954;
+  --month-5: #8fca2e;
+  --month-6: #f5e32f;
+  --month-7: #f9c012;
+  --month-8: #ee9f10;
+  --month-9: #f0802a;
+  --month-10: #e2590a;
+  --month-11: #b3560f;
+
+  /* How strongly weekends are shaded. Late autumn needs more, or it fades to pink and beige. */
+  --tint: 22%;
+  --tint-10: 28%;
+  --tint-11: 26%;
+
+  /* Darker, so the season names are readable. */
+  --winter: #2f5f96;
+  --spring: #3a6e2c;
+  --summer: #7d5e00;
+  --autumn: #a04a12;
 
   --toolbar: 40px;
   --season: 22px;
@@ -34,7 +46,7 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Fraunces Variable', Georgia, serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Figtree Variable', system-ui, sans-serif; }
 
 .c-crimson { color: var(--crimson); }
 .c-teal { color: var(--teal); }

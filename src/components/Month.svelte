@@ -26,7 +26,7 @@
   {/if}
 {/snippet}
 
-<section class="month" style:--accent="var(--month-{layout.month})" aria-label="{MONTHS[layout.month - 1]} {year}">
+<section class="month" style:--accent="var(--month-{layout.month})" style:--shade="var(--tint-{layout.month}, var(--tint))" aria-label="{MONTHS[layout.month - 1]} {year}">
   <h2>{MONTHS[layout.month - 1]}</h2>
 
   <ol>
@@ -91,7 +91,7 @@
     min-width: 0;
   }
   h2 {
-    margin: 0 11px;
+    margin: 0;
     height: var(--month-head);
     display: grid;
     place-items: center;
@@ -99,6 +99,8 @@
     font-weight: 600;
     letter-spacing: 0.02em;
     border-bottom: 3px solid var(--accent);
+    border-radius: 4px 4px 0 0;
+    background: color-mix(in srgb, var(--accent) calc(var(--shade) + 10%), transparent);
   }
   ol { list-style: none; margin: 3px 0 0; padding: 0; position: relative; }
   li:not(.bar, .doodle) {
@@ -107,7 +109,7 @@
     align-items: center;
     padding-right: calc(var(--lanes) * var(--lane-w) + 3px);
   }
-  .weekend { background: color-mix(in srgb, var(--accent) 11%, transparent); }
+  .weekend { background: color-mix(in srgb, var(--accent) var(--shade), transparent); }
   .today { box-shadow: inset 0 0 0 1.5px var(--ink); border-radius: 3px; }
 
   .date {
@@ -120,6 +122,7 @@
   }
   .date b { font-size: 0.72rem; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; }
   .date small { font-size: 0.5rem; color: var(--ink-soft); margin-top: 1px; }
+  .weekend small { color: var(--ink); }
   .ring { position: absolute; top: -3px; left: -2px; width: 27px; height: calc(100% + 6px); color: var(--teal); overflow: visible; }
   .ring path { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
 
@@ -202,10 +205,11 @@
     position: absolute;
     top: calc(var(--from) * var(--row));
     right: calc(var(--lanes) * var(--lane-w) + 8px);
-    width: calc(var(--row) * 2 - 4px);
-    height: calc(var(--row) * 2 - 4px);
-    max-width: 46px;
-    margin-top: 2px;
+    width: calc(var(--row) * 2 - 10px);
+    height: calc(var(--row) * 2 - 10px);
+    max-width: 38px;
+    opacity: 0.45; /* Decoration, so it sits behind the event names. */
+    margin-top: 5px;
     pointer-events: none;
   }
 </style>

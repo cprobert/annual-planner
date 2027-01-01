@@ -34,7 +34,7 @@ have.
 
 - **Holidays look like holidays.** Anything lasting three days or more becomes a bar that runs down the month and on into the next.
 - **Days say what's on.** Shorter events are written on the day. When there's more than one, a **+1** opens the full list.
-- **Doodles for the good bits.** Birthdays get a cake, camping gets a tent, and Christmas gets a tree.
+- **Icons for the good bits.** Birthdays get a cake, camping gets a tent, and Christmas gets a tree. If a gig is titled with just the name of the band, put "gig" in its title or description.
 - **One click to the event.** Click anything to open it in Google Calendar.
 - **Big screen or phone.** The year fills a desktop window; on a phone, swipe through the months.
 
@@ -178,8 +178,8 @@ calendar.
 
 | To change | Edit |
 | --- | --- |
-| Which words give an event a doodle | `src/lib/doodles.ts` |
-| The doodles themselves | `src/components/Doodle.svelte` |
+| Which words give an event an icon | `src/lib/doodles.ts` |
+| The icons themselves, mostly from [Phosphor](https://phosphoricons.com) | `src/components/Doodle.svelte` |
 | Colours | `src/app.css` |
 | Time zone, which is UK time | `TIME_ZONE` in `src/lib/google.ts` |
 | Season names, which suit the northern hemisphere | `SEASONS` in `src/App.svelte` |

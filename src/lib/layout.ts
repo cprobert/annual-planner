@@ -101,7 +101,7 @@ export function layoutYear(year: number, events: PlannerEvent[]): MonthLayout[] 
     const taken = new Set<number>();
     const doodles: Doodle[] = [];
     const place = (event: PlannerEvent, candidates: number[]) => {
-      const kind = doodleFor(event.title);
+      const kind = doodleFor(event.title, `${event.notes ?? ''} ${event.location ?? ''}`);
       if (!kind || decorated.has(event.id)) return;
       const day = candidates.find(
         (d) =>
