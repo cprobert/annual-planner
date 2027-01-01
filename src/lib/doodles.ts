@@ -1,6 +1,6 @@
 export type DoodleKind =
   | 'cake' | 'egg' | 'tent' | 'tree' | 'cap' | 'backpack' | 'music' | 'plane' | 'briefcase' | 'palm'
-  | 'cyclist' | 'runner' | 'hiker' | 'rocket' | 'house' | 'gift' | 'firework' | 'ticket' | 'mask' | 'food' | 'pumpkin' | 'heart' | 'car' | 'tooth';
+  | 'cyclist' | 'runner' | 'hiker' | 'rocket' | 'house' | 'gift' | 'firework' | 'ticket' | 'mask' | 'food' | 'pumpkin' | 'heart' | 'car' | 'tooth' | 'palette';
 
 interface Rule {
   words: string[];
@@ -25,6 +25,7 @@ export const DOODLE_RULES: Rule[] = [
   { words: ['walking', 'hike', 'hiking'], doodle: 'hiker' },
   { words: ['comedy', 'comedian', 'stand-up'], doodle: 'mask', details: true },
   { words: ['concert', 'gig', 'guitar', 'orchestra'], doodle: 'music', details: true },
+  { words: ['hobby', 'hobbies', 'craft', 'crafting', 'pottery', 'ceramics', 'art class', 'knitting', 'crochet', 'sewing'], doodle: 'palette' },
   { words: ['camp', 'camping', 'festival'], doodle: 'tent' },
   { words: ['holiday abroad', 'flight', 'airport', 'city break'], doodle: 'plane' },
   { words: ['holiday', 'vacation', 'beach', 'cottage', 'half term'], doodle: 'palm', details: true },

@@ -22,13 +22,14 @@
   import heart from '@phosphor-icons/core/duotone/heart-duotone.svg?raw';
   import car from '@phosphor-icons/core/duotone/car-profile-duotone.svg?raw';
   import tooth from '@phosphor-icons/core/duotone/tooth-duotone.svg?raw';
+  import palette from '@phosphor-icons/core/duotone/palette-duotone.svg?raw';
   // Phosphor has no pumpkin, so this one is drawn to match.
   import pumpkin from '../icons/pumpkin.svg?raw';
   import type { DoodleKind } from '../lib/doodles';
 
   const ICONS: Record<DoodleKind, string> = {
     cake, egg, tent, tree, cap, backpack, music, plane, briefcase, palm, cyclist, runner, hiker,
-    rocket, house, gift, firework, ticket, mask, food, heart, car, tooth, pumpkin,
+    rocket, house, gift, firework, ticket, mask, food, heart, car, tooth, pumpkin, palette,
   };
   let { kind }: { kind: DoodleKind } = $props();
 </script>

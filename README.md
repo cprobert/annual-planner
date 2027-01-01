@@ -7,7 +7,7 @@
 **The missing annual planner for Google Calendar.**
 
 Your whole year on one page, like the planner on the kitchen wall,
-but always up to date because it reads the calendar you already use.
+but filled in for you from the calendar you already use.
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-3f6600?style=flat)](LICENSE)
 [![Svelte 5](https://img.shields.io/badge/Svelte-5-a8123a?style=flat&logo=svelte&logoColor=white)](https://svelte.dev)
@@ -38,7 +38,9 @@ have.
 
 - **Holidays look like holidays.** Anything lasting three days or more becomes a bar that runs down the month and on into the next.
 - **Days say what's on.** Shorter events are written on the day. When there's more than one, a **+1** opens the full list.
-- **Icons for the good bits.** Birthdays get a cake, camping gets a tent, and Christmas gets a tree. If a gig is titled with just the name of the band, put "gig" in its title or description.
+- **Icons for the good bits.** Birthdays get a cake, camping gets a tent, and crafts and hobbies get a palette. If a gig is titled with just the name of the band, put "gig" in its title or description.
+- **Colours that follow the seasons.** Cold blues in January, greens in spring, yellows in summer, and orange, russet and terracotta as the leaves turn.
+- **Opens straight away.** The planner shows the last copy it fetched and says how old it is. Press **Refresh** when you want the latest.
 - **One click to the event.** Click anything to open it in Google Calendar.
 - **Big screen or phone.** The year fills a desktop window; on a phone, swipe through the months.
 
@@ -53,6 +55,7 @@ have.
 ## Private by design
 
 - **There's no server.** The page runs in your browser and talks directly to Google. Your events are never sent to, or stored by, whoever hosts it.
+- **It remembers your calendar.** Your browser keeps the last copy, so the planner opens without signing in. Press **Refresh** to fetch changes. Anyone using the same browser profile can see that copy, so press **Sign out** to delete it on a shared computer.
 - **It can't change anything.** It only asks Google for permission to view events.
 - **Google decides who gets in.** People sign in with Google, and only see events if the calendar is shared with them.
 
@@ -183,7 +186,8 @@ calendar.
 | **"The Google Calendar API isn't switched on"** | Do step 3, checking that the right project is selected, then wait a few minutes. |
 | **The sign-in window doesn't open** | Allow pop-ups for the site. |
 | **The live site shows sample events** | A value is missing. Add both to your host, then build the site again. |
-| **It asks you to reconnect** | Google's access only lasts a short time. Press **Refresh**. |
+| **A new event is missing** | The planner shows the copy it last fetched, with the time beside the calendar's name. Press **Refresh**. |
+| **It asks you to reconnect** | Google's access only lasts about an hour. Press **Refresh**. |
 | **An event opens as "not found" in Google Calendar** | Your browser opened it with a different Google account. Switch accounts in that tab. |
 
 ## Make it yours
@@ -194,7 +198,7 @@ calendar.
 | The icons themselves, mostly from [Phosphor](https://phosphoricons.com) | `src/components/Doodle.svelte` |
 | Colours | `src/app.css` |
 | Time zone, which is UK time | `TIME_ZONE` in `src/lib/google.ts` |
-| Season names, which suit the northern hemisphere | `SEASONS` in `src/App.svelte` |
+| Season names and icons, which suit the northern hemisphere | `SEASONS` in `src/App.svelte` |
 | How long an event must be to become a bar | `MIN_BAR_DAYS` in `src/lib/layout.ts` |
 
 An event you've coloured in Google Calendar gets the planner's closest match. Otherwise its colour
@@ -210,9 +214,10 @@ npm run build    # static files in dist/
 ```
 
 It's [Svelte](https://svelte.dev), TypeScript and [Vite](https://vite.dev).
-`src/lib` holds the logic: `google.ts` fetches events, `auth.ts` handles sign-in, and `layout.ts`
-decides where everything goes. TypeScript stays on version 6 for now, because `svelte-check` support
-for version 7 is still experimental.
+`src/lib` holds the logic: `google.ts` fetches events, `auth.ts` handles sign-in,
+`cache.ts` remembers the last copy, and `layout.ts` decides where
+everything goes. TypeScript stays on version 6 for now, because `svelte-check` support for version 7
+is still experimental.
 
 ## Licence
 
