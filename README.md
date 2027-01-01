@@ -16,6 +16,10 @@ but always up to date because it reads the calendar you already use.
 
 [Try it](#try-it-with-sample-events) · [Connect your calendar](#connect-your-google-calendar) · [Put it online](#put-it-online) · [Troubleshooting](#troubleshooting) · [Make it yours](#make-it-yours)
 
+<img alt="The planner showing all twelve months of 2027 side by side in seasonal colours, with holidays drawn as bars, birthdays and meetings written on their days, and small icons beside them" src="docs/planner.png">
+
+<sub>Every event shown is invented. They're the sample events that come with the project.</sub>
+
 </div>
 
 ---
@@ -37,6 +41,14 @@ have.
 - **Icons for the good bits.** Birthdays get a cake, camping gets a tent, and Christmas gets a tree. If a gig is titled with just the name of the band, put "gig" in its title or description.
 - **One click to the event.** Click anything to open it in Google Calendar.
 - **Big screen or phone.** The year fills a desktop window; on a phone, swipe through the months.
+
+<div align="center">
+<img alt="October to December close up, with overlapping bars for a city break and half term, a birthday with a +1 beside it, and circled bank holidays" src="docs/close-up.png" height="560">
+&nbsp;&nbsp;
+<img alt="The planner on a phone, showing July and August" src="docs/phone.png" height="560">
+<br>
+<sub>Autumn into winter, close up, and the same planner on a phone.</sub>
+</div>
 
 ## Private by design
 
