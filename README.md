@@ -42,7 +42,7 @@ have.
 - **Colours that follow the seasons.** Cold blues in January, greens in spring, yellows in summer, and orange, russet and terracotta as the leaves turn.
 - **Opens straight away.** The planner shows the last copy it fetched and says how old it is. Press **Refresh** when you want the latest.
 - **One click to the event.** Click anything to open it in Google Calendar.
-- **Big screen or phone.** The year fills a desktop window; on a phone, swipe through the months.
+- **Big screen or phone.** The year fills a desktop window, and all twelve months fit across a 1440-pixel-wide laptop or tablet; on a phone, swipe through them.
 
 <div align="center">
 <img alt="October to December close up, with overlapping bars for a city break and half term, a birthday with a +1 beside it, and circled bank holidays" src="docs/close-up.png" height="560">
