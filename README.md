@@ -219,6 +219,9 @@ It's [Svelte](https://svelte.dev), TypeScript and [Vite](https://vite.dev).
 everything goes. TypeScript stays on version 6 for now, because `svelte-check` support for version 7
 is still experimental.
 
+If you use [Claude Code](https://claude.com/claude-code), `/branch-open`, `/branch-pulse`, `/branch-close`
+and `/branch-merged` take a change from idea to merged pull request.
+
 ## Licence
 
 [MIT](LICENSE). Not affiliated with or endorsed by Google.
