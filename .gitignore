@@ -5,3 +5,7 @@ dist
 .netlify
 *.log
 !.env.example
+
+# Private notes on each branch, and personal Claude settings: this repository is public.
+.claude/branches/
+.claude/settings.local.json

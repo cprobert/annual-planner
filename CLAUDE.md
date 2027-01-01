@@ -18,6 +18,10 @@ npx vitest run tests/layout.test.ts -t "keeping the lane"   # one file, one test
 - `npm run check` must finish with no warnings as well as no errors: it reports deprecated Svelte syntax such as `class:` directives and `{@const}`.
 - TypeScript is pinned to 6 because svelte-check's support for 7 is experimental.
 
+## Working on a branch
+
+`/branch-open`, `/branch-pulse`, `/branch-close` and `/branch-merged` (in `.claude/skills/`) cover a change from start to finish. Changes reach `main` through a pull request, which the user merges. Each branch's brief lives in `.claude/branches/`, which git ignores because the repository is public: never commit one. There is no CI, so `/branch-close` is where the checks happen.
+
 ## Live and sample modes
 
 `App.svelte` is `live` only when both `VITE_GOOGLE_CLIENT_ID` and `VITE_GOOGLE_CALENDAR_ID` are set (locally in the ignored `.env.local`, on Netlify as environment variables). Otherwise it shows `src/lib/sample.ts`, which opens on 2027. To get sample mode when `.env.local` exists, blank both in the shell:
