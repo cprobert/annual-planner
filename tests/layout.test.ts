@@ -62,6 +62,9 @@ describe('days and doodles', () => {
     expect(doodleFor('Walking week')).toBe('hiker');
   });
   it('matches plurals and curly apostrophes', () => {
+    expect(doodleFor('Knitting and crafts')).toBe('palette');
+    expect(doodleFor('Hobbies')).toBe('palette');
+    expect(doodleFor('Aircraft museum')).toBeUndefined();
     expect(doodleFor('Board meetings')).toBe('briefcase');
     expect(doodleFor('New Year’s Eve')).toBe('firework');
   });

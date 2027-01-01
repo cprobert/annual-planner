@@ -13,7 +13,7 @@
   --plum: #8a2f78;
   --rust: #9c3a1c;
 
-  /* The year as one journey: cold blues, sea green to lush green, summer heat, then embers and brown into a slate December. */
+  /* The year as one journey: cold blues, sea green to lush green, summer heat, then golden, russet and terracotta leaves into a slate December. */
   --month-12: #566c98;
   --month-1: #2f84d8;
   --month-2: #45b4de;
@@ -23,20 +23,20 @@
   --month-6: #f5e32f;
   --month-7: #f9c012;
   --month-8: #ee9f10;
-  --month-9: #f0802a;
-  --month-10: #e2590a;
-  --month-11: #b3560f;
+  --month-9: #dc7a0c;
+  --month-10: #c24e00;
+  --month-11: #964000;
 
   /* How strongly weekends are shaded. Late autumn needs more, or it fades to pink and beige. */
   --tint: 22%;
   --tint-10: 28%;
-  --tint-11: 26%;
+  --tint-11: 30%;
 
   /* Darker, so the season names are readable. */
   --winter: #2f5f96;
   --spring: #3a6e2c;
   --summer: #7d5e00;
-  --autumn: #a04a12;
+  --autumn: #8a4216;
 
   --toolbar: 40px;
   --season: 22px;

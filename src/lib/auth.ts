@@ -40,10 +40,10 @@ export function loadGoogle(): Promise<void> {
   });
 }
 
-/** Kept for this browser tab only, so reloading the page doesn't mean signing in again. */
+/** Kept in this browser until Google's hour runs out, so reopening the planner doesn't mean signing in again. */
 export function savedToken(): string | undefined {
   try {
-    const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? 'null');
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
     if (saved?.expires > Date.now()) return saved.token;
   } catch {
     // Unreadable: treat as signed out.
@@ -52,7 +52,7 @@ export function savedToken(): string | undefined {
 }
 
 export function forgetToken(): void {
-  sessionStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(STORAGE_KEY);
 }
 
 /** Must be called from a click. */
@@ -65,7 +65,7 @@ export function requestToken(clientId: string, chooseAccount = false): Promise<s
         if (error || !access_token) return reject(new SignInError('refused'));
         // Stop using it a minute early, so it can't run out mid-request.
         const expires = Date.now() + (Number(expires_in) - 60) * 1000;
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ token: access_token, expires }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ token: access_token, expires }));
         resolve(access_token);
       },
       error_callback: ({ type }) =>

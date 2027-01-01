@@ -40,6 +40,7 @@ export const sampleEvents: PlannerEvent[] = [
   // Family and fun
   on('2027-01-05', 'Term starts', 'teal'),
   on('2027-01-23', "Mia's birthday", 'violet'),
+  on('2027-02-06', 'Craft fair', 'rust'),
   on('2027-02-26', 'Cinema trip', 'amber'),
   on('2027-03-07', "Mother's Day", 'plum'),
   on('2027-03-13', "Priya and Tom's wedding", 'plum'),

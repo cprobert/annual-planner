@@ -40,7 +40,8 @@ The repository is public, so sample events, tests and the screenshots in `docs/`
 ## Sign-in
 
 - `requestToken` opens a Google pop-up, so it must run directly from a click. That is why the Google script loads on mount, and why an expired token shows a "press Refresh" message rather than renewing itself.
-- The token is kept in `sessionStorage`. `load()` in `App.svelte` uses the `latest` counter to ignore replies that arrive after the user has changed year or signed out; new async work there needs the same guard.
+- The token (about an hour) and the fetched years (`cache.ts`) are kept in `localStorage`. A saved year is shown without contacting the calendar, even when the token has expired; only Refresh, or opening a year that isn't saved, fetches. Signing out, or losing access to the calendar, deletes both. Raise the number in `cache.ts`'s `STORAGE_KEY` if `PlannerEvent` changes shape.
+- `load()` in `App.svelte` uses the `latest` counter to ignore replies that arrive after the user has changed year or signed out; new async work there needs the same guard.
 - `CalendarError` and `SignInError` carry a `problem` key that must have an entry in `MESSAGES` in `App.svelte`.
 
 ## Styling
