@@ -26,6 +26,8 @@ export interface DayCell {
   events: PlannerEvent[];
   /** Bar lanes in use beside this day, so text can stop short of them. */
   lanes: number;
+  /** A small icon for the first event, when there was no room for a full-size doodle. */
+  icon?: DoodleKind;
 }
 
 export interface MonthLayout {
@@ -38,6 +40,8 @@ export interface MonthLayout {
 /** Shorter events are written out on each day; a bar would be too short to label. */
 const MIN_BAR_DAYS = 3;
 const MAX_LANES_BESIDE_DOODLE = 2;
+
+const kindOf = (event: PlannerEvent) => doodleFor(event.title, `${event.notes ?? ''} ${event.location ?? ''}`);
 
 /** Gives overlapping bars separate lanes; a bar keeps its lane across months. */
 export function assignLanes(events: PlannerEvent[]): Map<string, number> {
@@ -63,7 +67,7 @@ export function layoutYear(year: number, events: PlannerEvent[]): MonthLayout[] 
   const lanes = assignLanes(multi);
   const decorated = new Set<string>();
 
-  return Array.from({ length: 12 }, (_, i) => {
+  const months = Array.from({ length: 12 }, (_, i): MonthLayout => {
     const month = i + 1;
     const length = daysInMonth(year, month);
     const first = iso(year, month, 1);
@@ -97,11 +101,11 @@ export function layoutYear(year: number, events: PlannerEvent[]): MonthLayout[] 
       lanes: lanesOn(d + 1),
     }));
 
-    // Doodles go in the nearest free pair of rows; if there isn't one, they're left out.
+    // Doodles go in the nearest free pair of rows; short events without one get a small icon below.
     const taken = new Set<number>();
     const doodles: Doodle[] = [];
     const place = (event: PlannerEvent, candidates: number[]) => {
-      const kind = doodleFor(event.title, `${event.notes ?? ''} ${event.location ?? ''}`);
+      const kind = kindOf(event);
       if (!kind || decorated.has(event.id)) return;
       const day = candidates.find(
         (d) =>
@@ -127,4 +131,13 @@ export function layoutYear(year: number, events: PlannerEvent[]): MonthLayout[] 
 
     return { month, days, bars, doodles };
   });
+
+  // Only once every month is done, as an event crossing a month end may find room in the second.
+  for (const cell of months.flatMap((m) => m.days)) {
+    const event = cell.events[0];
+    if (!event || decorated.has(event.id) || cell.lanes > MAX_LANES_BESIDE_DOODLE) continue;
+    cell.icon = kindOf(event);
+    if (cell.icon) decorated.add(event.id);
+  }
+  return months;
 }

@@ -70,10 +70,20 @@ describe('days and doodles', () => {
     expect(doodleFor('Birthday', 'Comedy club')).toBe('cake');
     expect(doodleFor('Catch-up', 'Lunch provided')).toBeUndefined();
   });
-  it('never puts a doodle on top of an event, and drops it when there is no room', () => {
+  it('never puts a doodle on top of an event, and uses a small icon when there is no room', () => {
     const party = event('p', '2027-05-10', undefined, 'Birthday');
     expect(layoutYear(2027, [party])[4]!.doodles[0]!.day).toBe(11);
     expect(layoutYear(2027, [party, event('x', '2027-05-12')])[4]!.doodles[0]!.day).toBe(8);
-    expect(layoutYear(2027, [party, event('x', '2027-05-12'), event('y', '2027-05-09')])[4]!.doodles).toEqual([]);
+    const crowded = layoutYear(2027, [party, event('x', '2027-05-12'), event('y', '2027-05-09')])[4]!;
+    expect(crowded.doodles).toEqual([]);
+    expect(crowded.days.filter((d) => d.icon).map((d) => [d.day, d.icon])).toEqual([[10, 'cake']]);
+  });
+  it('gives an event one icon, even across a month end', () => {
+    const trip = event('t', '2027-07-31', '2027-08-01', 'Birthday weekend');
+    const roomLater = layoutYear(2027, [trip, event('x', '2027-07-30')]);
+    expect(roomLater[7]!.doodles).toHaveLength(1);
+    expect(roomLater.flatMap((m) => m.days).filter((d) => d.icon)).toEqual([]);
+    const noRoom = layoutYear(2027, [trip, event('x', '2027-07-30'), event('y', '2027-08-02')]);
+    expect(noRoom.flatMap((m) => m.days).filter((d) => d.icon)).toHaveLength(1);
   });
 });

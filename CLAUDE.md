@@ -35,7 +35,7 @@ The repository is public, so sample events, tests and the screenshots in `docs/`
 - **`PlannerEvent` dates are plain `YYYY-MM-DD` strings with an inclusive `end`**, compared as strings. Google's all-day end dates are exclusive, and `toPlannerEvent` is the only place that converts them. Timed events under 24 hours belong to the day they start.
 - **There is no time zone arithmetic.** `fetchYear` asks Google to return times in `TIME_ZONE`, and the code slices the strings. Date helpers work in UTC, except `todayIso`.
 - **Months are 1–12** throughout `dates.ts` and `layout.ts`.
-- **All placement decisions belong in `layoutYear`**, which is pure and tested; `Month.svelte` only turns day numbers and lanes into CSS positions. Events of `MIN_BAR_DAYS` or more become bars, and shorter ones are written on each day. Lanes are assigned across the whole year so that a bar keeps its position from month to month, which can leave an empty lane beside it. A doodle takes two free rows, and is left out if there are none.
+- **All placement decisions belong in `layoutYear`**, which is pure and tested; `Month.svelte` only turns day numbers and lanes into CSS positions. Events of `MIN_BAR_DAYS` or more become bars, and shorter ones are written on each day. Lanes are assigned across the whole year so that a bar keeps its position from month to month, which can leave an empty lane beside it. A doodle takes two free rows; a short event without them gets a small icon on its own row (`DayCell.icon`), and a bar goes without.
 
 ## Sign-in
 

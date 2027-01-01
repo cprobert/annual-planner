@@ -57,6 +57,7 @@
                 onclick={() => onselect(cell.events)}
               ><span>+{cell.events.length - 1}</span></button>
             {/if}
+            {#if cell.icon}<span class="icon" aria-hidden="true"><Doodle kind={cell.icon} /></span>{/if}
           </div>
         {/if}
       </li>
@@ -156,6 +157,7 @@
   .more { flex: none; min-height: 100%; display: flex; align-items: center; padding: 0 2px; font-size: 0.62rem; line-height: 1; }
   .more span { padding: 1px 3px; border: 1px solid currentColor; border-radius: 6px; }
   .more:hover span { background: color-mix(in srgb, currentColor 15%, transparent); }
+  .icon { flex: none; width: 17px; height: 17px; margin-left: auto; opacity: 0.55; pointer-events: none; }
   .open:hover .text { text-decoration: underline; text-underline-offset: 2px; }
 
   .bar {
