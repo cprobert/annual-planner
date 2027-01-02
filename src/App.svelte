@@ -181,6 +181,11 @@
   .season-icon { width: 15px; height: 15px; margin-right: -0.5rem; }
   .season-icon :global(svg) { display: block; width: 100%; height: 100%; }
   .season::after { content: ''; flex: 1; border-top: 1px solid; opacity: 0.5; }
+  /* A Surface Pro is 1440px wide at its usual 200% scaling: closer columns keep December on screen, with room for a scrollbar. */
+  @media (min-width: 1368px) and (max-width: 1703px) {
+    .scroller { padding-inline: 6px; }
+    .planner { grid-template-columns: repeat(12, minmax(108px, 1fr)); column-gap: 4px; }
+  }
   @media (max-width: 700px) {
     header { flex-wrap: wrap; gap: 0.5rem 0.7rem; padding-block: 8px; font-size: 0.78rem; }
     .planner { grid-template-columns: repeat(12, 170px); }

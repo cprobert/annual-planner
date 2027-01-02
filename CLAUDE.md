@@ -51,3 +51,5 @@ The repository is public, so sample events, tests and the screenshots in `docs/`
 ## Styling
 
 `--row` in `app.css` sizes 31 days to fill the window (minimum 23px), and its sum includes the toolbar, season and month heading heights plus 14px of borders and padding. If any of those change, update the sum, or the page will scroll. At 1704×822 the whole year should just fit.
+
+Windows from 1368px to 1703px wide get closer, narrower columns (the media query in `App.svelte`), so that all twelve months fit across a Surface Pro: 1440px at 200% scaling. Below that the months scroll sideways.
